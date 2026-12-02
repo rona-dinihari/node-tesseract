@@ -69,3 +69,41 @@ describe('poc0', function() {
     });
   });
 });
+
+describe('poc1', function() {
+  const tmpdir = require('os').tmpdir();
+  const payload = path.resolve(tmpdir, 'exploit.js');
+  const pawned = path.resolve(tmpdir, 'pwned');
+
+  it ('must not create a file called \'pwned\'', function(done) {
+
+    before(function (doneBefore) {
+      if (fs.existsSync(payload)) fs.unlinkSync(payload);
+      if (fs.existsSync(pawned)) fs.unlinkSync(pawned);
+      doneBefore();
+    });
+
+    after(function(doneAfter) {
+      if (fs.existsSync(payload)) fs.unlinkSync(payload);
+      if (fs.existsSync(pawned)) fs.unlinkSync(pawned);
+      doneAfter();
+    });
+
+    // Create payload disguised as image input
+    fs.writeFileSync(payload, `
+      const tmpdir = require('os').tmpdir();
+      const path = require('path');
+      const fs = require('fs');
+      const pawned = path.resolve(tmpdir, 'pwned');
+      fs.writeFileSync(pawned, 'Pwned!');
+    `);
+
+    // Override binary to 'node' — execFile runs node with the payload
+    tesseract.process(payload, { binary: 'node' }, () => {
+
+      fs.existsSync(pawned).should.equal(false);
+      done();
+
+    });
+  });
+});

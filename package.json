@@ -1,6 +1,6 @@
 {
   "name": "dawnsparks-node-tesseract",
-  "version": "0.4.29",
+  "version": "0.4.34",
   "author": "Rona Dini Hari <hari.ronadini@gmail.com>",
   "description": "A fork of a simple wrapper for the Tesseract OCR package",
   "keywords": [
@@ -39,6 +39,9 @@
     "mocha": "12.0.3",
     "npmignore": "^0.3.5",
     "should": "~2.1.1"
+  },
+  "overrides": {
+    "minimatch": "11.0.9"
   },
   "engine": {
     "node": ">=0.6"
