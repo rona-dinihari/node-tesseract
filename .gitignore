@@ -131,3 +131,6 @@ dist
 
 # npmignore
 .npmignore
+
+# Sonar
+.scannerwork
