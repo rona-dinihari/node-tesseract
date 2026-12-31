@@ -33,7 +33,7 @@
     "coverage": "c8 --reporter=text mocha"
   },
   "dependencies": {
-    "glob": "15.0.5",
+    "glob": "15.0.14",
     "uuid": "^14.0.0"
   },
   "devDependencies": {
@@ -44,7 +44,7 @@
   },
   "overrides": {
     "minimatch": "11.0.9",
-    "glob": "15.0.5"
+    "glob": "15.0.14"
   },
   "engine": {
     "node": ">=0.6"
