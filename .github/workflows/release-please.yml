@@ -13,7 +13,7 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@fb8bace8fcd5beafb16e7b782f033f8262222e42
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
