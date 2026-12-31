@@ -60,3 +60,7 @@ tesseract.process(__dirname + '/path/to/image.jpg', options, function(err, text)
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+## Releases
+
+Release Please creates a release pull request from Conventional Commits on `main`. Use prefixes such as `feat:` for features and `fix:` for fixes; merging the release pull request updates the version and changelog and creates a GitHub Release.
